@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Page with ARIA and Semantics</title>
+</head>
+<body>
+    <!-- Header with ARIA landmark -->
+    <header role="banner">
+        <h1>Logo or Main Title</h1>
+        
+        <!-- Navigation with ARIA landmark -->
+        <nav role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="#" aria-current="page">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Main content with ARIA landmark -->
+    <main role="main">
+        <section aria-labelledby="section-heading">
+            <h2 id="section-heading">Main Section</h2>
+            
+            <article aria-labelledby="article1-heading">
+                <h3 id="article1-heading">Article Title 1</h3>
+                <p>Article content here...</p>
+            </article>
+            
+            <article aria-labelledby="article2-heading">
+                <h3 id="article2-heading">Article Title 2</h3>
+                <p>Article content here...</p>
+            </article>
+        </section>
+        
+        <!-- Aside with ARIA landmark -->
+        <aside role="complementary" aria-label="Sidebar">
+            <h3>Sidebar</h3>
+            <p>Additional content here...</p>
+        </aside>
+        
+        <!-- Section for dynamically added content -->
+        <section id="dynamic-content" aria-label="Dynamically Generated Content">
+            <h2>JavaScript Generated Content</h2>
+            <!-- JavaScript will add paragraphs here -->
+        </section>
+    </main>
+    
+    <!-- Footer with ARIA landmark -->
+    <footer role="contentinfo">
+        <p>Page Footer</p>
+        <address>Contact Information</address>
+    </footer>
+
+    <script>
+        // Function to create and append a paragraph to the dynamic content section
+        function addParagraph(text, ariaLive = null) {
+            const p = document.createElement('p');
+            p.textContent = text;
+            
+            // Add ARIA live region for dynamic content announcements
+            if (ariaLive) {
+                p.setAttribute('aria-live', ariaLive);
+            }
+            
+            document.getElementById('dynamic-content').appendChild(p);
+        }
+
+        // Adding paragraphs with different texts
+        addParagraph("Hello, World!", "polite");
+        addParagraph("This is a dynamically added paragraph.");
+        addParagraph("JavaScript can manipulate the DOM.");
+        
+        // Example of ARIA attributes on a custom button
+        const customButton = document.createElement('button');
+        customButton.textContent = "Click Me (Custom Button)";
+        customButton.setAttribute('aria-label', "Custom button with ARIA example");
+        customButton.setAttribute('role', 'button');
+        customButton.setAttribute('tabindex', '0');
+        
+        // Add event listener with ARIA feedback
+        customButton.addEventListener('click', function() {
+            const feedback = document.createElement('p');
+            feedback.textContent = "Button clicked! This feedback is accessible.";
+            feedback.setAttribute('role', 'status');
+            feedback.setAttribute('aria-live', 'polite');
+            document.getElementById('dynamic-content').appendChild(feedback);
+        });
+        
+        document.getElementById('dynamic-content').appendChild(customButton);
+        
+        // Add ARIA alert example
+        setTimeout(() => {
+            const alertDiv = document.createElement('div');
+            alertDiv.setAttribute('role', 'alert');
+            alertDiv.setAttribute('aria-live', 'assertive');
+            alertDiv.textContent = "Important alert: This is an ARIA alert example!";
+            document.body.insertBefore(alertDiv, document.querySelector('main'));
+        }, 2000);
+    </script>
+</body>
+</html>
